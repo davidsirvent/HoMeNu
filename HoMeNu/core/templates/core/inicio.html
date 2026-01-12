@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="d-grid mb-3">
+
+    <a href="#" class="d-flex align-items-center w-100 text-decoration-none btn btn-secondary btn-lg mb-4">
+        <i class="bi bi-menu-button-wide-fill me-2"></i><span class="flex-grow-1 text-center">Menús</span>
+    </a>
+
+    <a href="{% url 'inicio_recetas' %}" class="d-flex align-items-center w-100 text-decoration-none btn btn-primary btn-lg mb-4">
+        <i class="bi bi-journal-bookmark-fill me-2"></i><span class="flex-grow-1 text-center">Libro de recetas</span>
+    </a>
+
+    <a href="#" class="d-flex align-items-center w-100 text-decoration-none btn btn-secondary btn-lg mb-4">
+        <i class="bi bi-basket me-2"></i><span class="flex-grow-1 text-center">Cesta de la compra</span>
+    </a>
+
+</div>
+{% endblock %}

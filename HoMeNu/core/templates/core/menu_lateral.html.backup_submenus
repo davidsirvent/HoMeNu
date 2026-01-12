@@ -1,0 +1,54 @@
+<!-- menu_lateral.html -->
+
+<!-- NAVBAR LATERAL (OFFCANVAS) -->
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="menuLateral">
+    <div class="offcanvas-header">
+        <h5 class="offcanvas-title">Menú</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body">
+        <ul class="list-group">
+
+            <!-- Ítem con submenú -->
+            <a class="list-group-item list-group-item-action" 
+               data-bs-toggle="collapse" 
+               href="#submenuIngrediente" 
+               role="button" 
+               aria-expanded="false" 
+               aria-controls="submenuIngrediente">
+                Ingredientes
+            </a>
+
+            <!-- Submenú -->
+            <div class="collapse" id="submenuIngrediente">
+                <ul class="list-group ms-3">
+                    <a href="{% url 'crear_ingrediente' %}" class="list-group-item list-group-item-action">
+                        Nuevo ingrediente
+                    </a>
+                    <a href="{% url 'lista_ingredientes' %}" class="list-group-item list-group-item-action">
+                        Lista ingredientes
+                    </a>
+                </ul>
+            </div>
+
+            <!-- Ítem con submenú -->
+            <a class="list-group-item list-group-item-action" 
+               data-bs-toggle="collapse" 
+               href="#submenuAjustes">
+                Ajustes
+            </a>
+
+            <!-- Submenú -->
+            <div class="collapse" id="submenuAjustes">
+                <ul class="list-group ms-3">
+                    <a href="#" class="list-group-item list-group-item-action">Opción 1</a>
+                    <a href="#" class="list-group-item list-group-item-action">Opción 2</a>
+                </ul>
+            </div>
+
+        </ul>
+    </div>
+
+</div>

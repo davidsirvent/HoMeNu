@@ -1,0 +1,52 @@
+<!-- menu_lateral.html -->
+
+<!-- NAVBAR LATERAL (OFFCANVAS) -->
+
+<div class="offcanvas offcanvas-start" tabindex="-1" id="menuLateral">
+    <div class="offcanvas-header">
+        <div class="offcanvas-title"><a href="{% url 'inicio'%}" class="btn btn-primary btn-lg"><i class="bi bi-house-door"></i> Inicio</a></div>        
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+
+    <div class="offcanvas-body d-flex flex-column p-0">
+
+        <!-- Contenido principal -->
+        <nav class="flex-grow-1 p-3">
+            <div class="d-flex align-items-center w-100 btn btn-secondary mt-4">
+                <a href="#" class="flex-grow-1 text-decoration-none fw-bold text-uppercase small text-white">Menús</a>
+                <i class="bi bi-caret-down-square-fill me-2 text-white"></i>
+            </div>
+
+            
+            <div class="d-flex align-items-center w-100 btn btn-primary mt-4">
+                <a href="{% url 'inicio_recetas' %}" class="flex-grow-1 text-decoration-none fw-bold text-uppercase small text-white">Libro de recetas</a>
+                <a data-bs-toggle="collapse" href="#miLista"><i class="bi bi-caret-down-square-fill me-2 text-white"></i></a>
+            </div>
+
+            <ul class="list-group collapse mt-1" id="miLista">            
+                <a href="{% url 'lista_recetas' %}" class="list-group-item list-group-item-action">Recetas</a>
+                <a href="{% url 'lista_ingredientes' %}" class="list-group-item list-group-item-action">Ingredientes</a>
+                <a href="{% url 'lista_unidades' %}" class="list-group-item list-group-item-action">Unidades</a>
+            </ul>
+
+
+            <div class="d-flex align-items-center w-100 btn btn-secondary mt-4">
+                <a href="#" class="flex-grow-1 text-decoration-none fw-bold text-uppercase small text-white">Cesta de la compra</a>
+                <i class="bi bi-caret-down-square-fill me-2 text-white"></i>
+            </div>
+        </nav>
+
+
+        <!-- “Footer” del offcanvas -->
+        <div class="border-top p-3">
+            <form method="post" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="d-flex btn btn-outline-danger w-100">                    
+                    <span class="flex-grow-1">Cerrar sesión</span>
+                    <i class="bi bi-door-closed"></i>
+                </button>
+            </form>
+        </div>
+
+    </div>
+</div>

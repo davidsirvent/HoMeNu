@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta http-equiv="X-UA-Compatible" content="ie=edge">
+        <title>Tipos de Recetas</title>
+    </head>
+
+    <body>
+        <h1>Lista de tipos de recetas</h1>
+        <ul>
+        {% for tipo in tipos_receta %}
+            <li>{{ tipo.nombre }} (Orden: {{ tipo.orden }})</li>
+        {% empty %}
+            <li>No se han añadido tipos de receta todavía</li>
+        {% endfor %}
+        </ul>
+    </body>
+
+</html>

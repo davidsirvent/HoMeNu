@@ -1,0 +1,35 @@
+{% extends "core/base.html" %}
+
+{% block title %}Nueva Receta{% endblock %}
+
+{% block content %}
+<h1>Nueva receta</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+
+    <h3>Datos de la receta</h3>
+    {{ form.as_p }}
+
+    <h3>Ingredientes</h3>
+
+    // TODO: Agregar funcionalidad para agregar/quitar ingredientes dinámicamente ¿htmx, vue.js o alpine.js?
+    
+    {{ formset.management_form }}
+    {% for form in formset %}
+    <div class="card mb-3">
+        <div class="card-body">
+        {{ form.as_p }}
+        </div>
+    </div>
+    {% endfor %}
+
+    {% include "core/components/botones__guardar_cancelar.html" %}
+</form>
+
+<div class="d-grid">
+    <a href="{% url 'lista_recetas' %}" class="btn btn-secondary">Ver lista</a>
+</div>
+{% endblock %}
+
+

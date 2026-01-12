@@ -1,0 +1,21 @@
+{% extends "core/base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="d-grid mb-3">
+
+    <a href="{% url 'lista_recetas' %}" class="d-flex align-items-center w-100 text-decoration-none btn btn-primary btn-lg mb-4">
+        <i class="bi bi-journal-bookmark-fill me-2"></i><span class="flex-grow-1 text-center">Recetas</span>
+    </a>
+
+    <a href="{% url 'lista_ingredientes' %}" class="d-flex align-items-center w-100 text-decoration-none btn btn-primary btn-lg mb-4">
+        <i class="bi bi-list-check me-2"></i><span class="flex-grow-1 text-center">Ingredientes</span>
+    </a>
+
+    <a href="{% url 'lista_unidades' %}" class="d-flex align-items-center w-100 text-decoration-none btn btn-primary btn-lg mb-4">
+        <i class="bi bi-rulers me-2"></i><span class="flex-grow-1 text-center">Unidades de medida</span>
+    </a>
+
+</div>
+{% endblock %}

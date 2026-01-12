@@ -1,0 +1,28 @@
+{% extends "core/base.html" %}
+
+{% block title %} Confirmar borrado {% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <h2>Confirmar borrado</h2>
+    <p>¿Seguro que deseas borrar <strong>{{ objeto }}</strong>?</p>
+
+    <div class="mt-4 d-flex gap-3">
+
+        <!-- Formulario que borra el objeto -->
+        <form method="post">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger btn-lg">
+                <i class="bi bi-trash-fill"></i> Sí, borrar
+            </button>
+        </form>
+
+        <!-- Vuelta atrás -->
+        <a href="javascript:history.back()" class="btn btn-secondary btn-lg">
+            <i class="bi bi-x-circle-fill"></i> Cancelar
+        </a>
+
+    </div>
+</div>
+{% endblock %}

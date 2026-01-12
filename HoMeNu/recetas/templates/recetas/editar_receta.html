@@ -1,0 +1,38 @@
+{% extends "core/base.html" %}
+
+{% block title %}Editar Receta{% endblock %}
+
+{% block content %}
+<h1 class="border-bottom">Editar receta</h1>
+
+<form method="post" class="mb-4 mt-4">
+    {% csrf_token %}
+
+    <h3>Datos de la receta</h3>
+    {{ form.as_p }}
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3>Ingredientes</h3>
+        <a href="{% url 'crear_relacion_ingrediente' receta.pk %}" class="btn btn-primary"><i class="bi bi-plus-circle-fill"></i> Añadir</a>
+    </div>
+
+    <div class="list-group mb-3">
+    {% for ingrediente in ingredientes %}
+        <div class="list-group-item">
+            <div class="d-flex justify-content-between align-items-center">
+                {{ ingrediente.resumen }}
+                <a href="{% url 'borrar_relacion_ingrediente' receta.pk ingrediente.pk %}" class="btn btn-danger"><i class="bi bi-trash-fill"></i></a>
+            </div>
+         </div>
+    {% empty %}
+        <div class="list-group-item">No se han añadido ingredientes todavía</div>
+    {% endfor %}
+    </div>
+
+    {% include "core/components/botones__guardar_borrar.html" %}
+</form>
+
+<div class="d-grid mb-3">
+    <a href="{% url 'lista_recetas' %}" class="btn btn-secondary">Ver lista</a>
+</div>
+{% endblock %}

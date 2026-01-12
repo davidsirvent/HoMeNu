@@ -1,0 +1,37 @@
+{% extends "core/base.html" %}
+
+{% block title %}Editar Receta{% endblock %}
+
+{% block content %}
+<h1>Editar receta</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+
+    <h3>Datos de la receta</h3>
+    {{ form.as_p }}
+
+    <h3>Ingredientes</h3>
+    {{ formset.management_form }}
+    {% for form in formset %}
+    <div class="card mb-3">
+        <div class="card-body">
+        {{ form.as_p }}
+        </div>
+    </div>
+    {% endfor %}
+    
+    <button type="submit" name="accion" value="guardar" class="btn btn-primary btn-lg">
+        <i class="bi bi-plus-circle-fill"></i> Guardar
+    </button>
+    <button type="submit" name="accion" value="borrar" class="btn btn-danger btn-lg">
+        <i class="bi bi-trash-fill"></i> Borrar
+    </button>
+</form>
+
+<div class="d-grid">
+    <a href="{% url 'lista_recetas' %}" class="btn btn-secondary">Ver lista</a>
+</div>
+{% endblock %}
+
+
