@@ -1,0 +1,44 @@
+{% extends "core/base.html" %}
+
+{% block title %}Nueva Receta{% endblock %}
+
+{% block content %}
+<h1>Nueva receta</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+
+    <h3>Datos de la receta</h3>
+    {{ form.as_p }}
+
+    <h3>Ingredientes</h3>
+    
+    <div id="formset-container">
+    {{ formset.management_form }}
+    {% for form in formset %}
+        {% include "recetas/components/formset__agregar_ingrediente.html" with form=form %}
+    {% endfor %}
+    </div>
+
+    {% include "core/components/botones__guardar_cancelar.html" %}
+</form>
+
+<button type="button" id="add-form">Agregar</button>
+
+<div class="d-grid">
+    <a href="{% url 'lista_recetas' %}" class="btn btn-secondary">Ver lista</a>
+</div>
+
+<!-- Formset vacio para añadir dinámicamente -->
+<div id="empty-form" style="display:none;">
+    <div class="card mb-3">
+        <div class="card-body">
+        {{ formset.empty_form.as_p }}
+        </div>
+    </div>    
+</div>
+
+{% load static %}
+<script src="{% static 'core/js/formset_helper.js' %}"></script>
+
+{% endblock %}
