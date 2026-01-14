@@ -14,31 +14,41 @@
     <h3>Ingredientes</h3>
     
     <div id="formset-container" data-prefix="{{ formset.prefix }}">
-    {{ formset.management_form }}
-    {% for form in formset %}
-        {% include "recetas/components/formset__agregar_ingrediente.html" with form=form %}
-    {% endfor %}
+        {{ formset.management_form }}
+        {% for form in formset %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    {{ form.as_p }}
+                </div>
+            </div>
+        {% endfor %}
     </div>
 
-    <button type="button" id="add-form" class="d-flex w-100 btn btn-primary btn-lg mb-3">
+    <button type="button" id="add-form" class="d-flex w-100 btn btn-outline-primary btn-lg mb-3">
         <i class="bi bi-plus-circle-fill"></i>
-        <span class="flex-grow-1">Agregar ingrediente</span>
+        <span class="flex-grow-1">Agregar nuevo ingrediente</span>
+    </button>
+
+    <!-- d-flex w-100 btn btn-outline-danger btn-lg mb-3 -->
+    <button type="button" id="remove-form" class="d-none">
+        <i class="bi bi-dash-circle-fill"></i>
+        <span class="flex-grow-1">Eliminar último ingrediente</span>
     </button>
 
     {% include "core/components/botones__guardar_cancelar.html" %}
 </form>
 
 <div class="d-grid">
-    <a href="{% url 'lista_recetas' %}" class="btn btn-secondary">Ver lista</a>
+    <a href="{% url 'lista_recetas' %}" class="btn btn-secondary mb-3">Ver lista</a>
 </div>
 
 <!-- Formset vacio para añadir dinámicamente -->
 <div id="empty-form" style="display:none;">
     <div class="card mb-3">
         <div class="card-body">
-        {{ formset.empty_form.as_p }}
+            {{ formset.empty_form.as_p }}
         </div>
-    </div>    
+    </div>
 </div>
 
 {% load static %}

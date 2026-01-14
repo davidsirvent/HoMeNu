@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Entorno virtual
+venv/
+env/
+.venv/
+
+# Django
+*.log
+local_settings.py
+db.sqlite3
+db.sqlite3-journal
+media/
+
+# Migraciones (opcional, comenta si quieres versionarlas)
+# **/migrations/
+
+# Archivos estáticos recolectados
+staticfiles/
+
+# Variables de entorno
+.env
+.env.*
+
+# IDEs y editores
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+
+# Tests / Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Build / distribución
+build/
+dist/
+*.egg-info/
+
+# Archivos temporales
+*.swp
+*.bak
