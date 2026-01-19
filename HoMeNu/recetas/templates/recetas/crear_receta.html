@@ -9,6 +9,7 @@
     {% csrf_token %}
 
     <h3>Datos de la receta</h3>
+    {{ form.media }}
     {{ form.as_p }}
 
     <h3>Ingredientes</h3>

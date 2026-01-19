@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'django_browser_reload',
+    'tinymce',
     'core',
     'accounts',
     'recetas',
@@ -114,6 +115,18 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+
+
+# TinyMCE config
+TINYMCE_DEFAULT_CONFIG = {
+    'license_key': 'gpl',
+    'height': 360,
+    'width': '100%',
+    'menubar': False,
+    'plugins': 'link image code lists',
+    'toolbar': 'undo redo | bold italic | alignleft aligncenter alignright | bullist numlist | link image | code',
+    'language': 'es',
+}
 
 
 # Internationalization

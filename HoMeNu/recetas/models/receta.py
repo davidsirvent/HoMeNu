@@ -1,4 +1,5 @@
 from django.db import models
+from tinymce.models import HTMLField
 
 class Receta(models.Model):
     """
@@ -9,7 +10,8 @@ class Receta(models.Model):
     descripcion = models.TextField()
     tiempo_preparacion = models.PositiveIntegerField(help_text="Tiempo en minutos")
     comensales = models.PositiveIntegerField(default=4)
-    instrucciones = models.TextField()
+    #instrucciones = models.TextField()
+    instrucciones = HTMLField()
 
     def __str__(self):
         return self.nombre
