@@ -8,6 +8,8 @@
     <a class="btn btn-primary btn-lg" href="{% url 'crear_unidad' %}" role="button"><i class="bi bi-plus-circle-fill"></i> Añadir</a>
 </div>
 
+{% include "core/components/filtro__list_group.html" %}
+
 <div class="list-group">
     {% for unidad in unidades %}
     <a href="{% url 'editar_unidad' unidad.pk %}" class="list-group-item list-group-item-action">

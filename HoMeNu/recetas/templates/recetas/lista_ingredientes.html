@@ -8,6 +8,8 @@
     <a class="btn btn-primary btn-lg" href="{% url 'crear_ingrediente' %}" role="button"><i class="bi bi-plus-circle-fill"></i> Añadir</a>
 </div>
 
+{% include "core/components/filtro__list_group.html" %}
+
 <div class="list-group">
     {% for ingrediente in ingredientes %}            
     <a href="{% url 'editar_ingrediente' ingrediente.pk %}" class="list-group-item list-group-item-action">{{ ingrediente.nombre }}</a>
@@ -15,4 +17,5 @@
     <a href="#" class="list-group-item list-group-item-action">No se han añadido ingredientes todavía</a>
     {% endfor %}
 </div>
+
 {% endblock %}
