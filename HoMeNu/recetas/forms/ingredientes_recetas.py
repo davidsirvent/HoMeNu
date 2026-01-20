@@ -1,9 +1,10 @@
 from django import forms
+from core.forms import BaseModelForm
 from django.forms import inlineformset_factory
 from ..models import Receta, IngredientesRecetas
 
 
-class IngredientesRecetasForm(forms.ModelForm):
+class IngredientesRecetasForm(BaseModelForm):
 
     class Meta:
         model = IngredientesRecetas
