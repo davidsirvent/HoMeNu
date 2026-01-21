@@ -26,6 +26,7 @@ def crear_unidad(request):
 @login_required
 def editar_unidad(request, pk):
     unidad = get_object_or_404(UnidadMedida, pk=pk)
+    form = UnidadMedidaForm(instance=unidad)
 
     if request.method == 'POST':
 
@@ -39,9 +40,6 @@ def editar_unidad(request, pk):
         # Borrar
         elif request.POST.get("accion") == "borrar":
             return redirect('borrar_unidad', pk=pk)
-
-    else:
-        form = UnidadMedidaForm(instance=unidad)
 
     return render(request, 'recetas/editar_unidad.html', {'form': form})
 
