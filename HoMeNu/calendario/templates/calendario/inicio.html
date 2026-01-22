@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+
+{% block title %}Inicio{% endblock %}
+
+{% block content %}
+<div class="d-grid mb-3">
+
+    <a href="{% url 'lista_recetas' %}" class="d-flex align-items-center w-100 text-decoration-none btn btn-primary btn-lg mb-4">
+        <i class="bi bi-calendar-week me-2"></i><span class="flex-grow-1 text-center">Calendario</span>
+    </a>
+
+    <a href="{% url 'lista_tipos_receta' %}" class="d-flex align-items-center w-100 text-decoration-none btn btn-primary btn-lg mb-4">
+        <i class="bi bi-list-check me-2"></i><span class="flex-grow-1 text-center">Grupos de recetas</span>
+    </a>
+   
+
+</div>
+{% endblock %}

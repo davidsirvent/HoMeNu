@@ -4,8 +4,6 @@ from tinymce.widgets import TinyMCE
 from ..models import Receta
 from core.services.bleach_helper import clean_html
 
-#class RecetaForm(forms.ModelForm):
-
 class RecetaForm(BaseModelForm):
     class Meta:
         model = Receta

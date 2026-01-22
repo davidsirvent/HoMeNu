@@ -1,17 +1,19 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Nuevo Tipo de Receta</title>
-</head>
-<body>
-    <h1>Agregar nuevo tipo de receta</h1>
+{% extends "core/base.html" %}
 
-    <form method="post">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">Guardar</button>
-    </form>
+{% block title %}Nuevo Grupo de Receta{% endblock %}
 
-    <a href="{% url 'lista_tipos_receta' %}">Ver lista</a>
-</body>
-</html>
+{% block content %}
+<h1>Agregar nuevo grupo de recetas</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {% include "core/components/botones__guardar_cancelar.html" %}
+
+</form>
+<div class="d-grid">
+    <a href="{% url 'lista_tipos_receta' %}" class="btn btn-secondary">Ver lista</a>
+</div>
+{% endblock %}
+

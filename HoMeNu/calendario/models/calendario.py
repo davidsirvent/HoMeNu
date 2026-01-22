@@ -10,5 +10,8 @@ class Calendario(models.Model):
     fecha_inicio = models.DateField()
     fecha_fin = models.DateField()
 
+    class Meta:
+        ordering = ['nombre']
+
     def __str__(self):
         return f"{self.nombre} ({self.fecha_inicio} - {self.fecha_fin})"

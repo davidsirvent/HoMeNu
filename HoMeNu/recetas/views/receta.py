@@ -82,9 +82,7 @@ def crear_relacion_ingrediente(request, receta_pk):
         formset = IngredientesRecetasFormset(request.POST, instance=receta)
 
         if formset.is_valid():
-            formset.save()
-            ingredientes = receta.ingredientes.all()
-            form = RecetaForm(instance=receta)
+            formset.save()            
             return redirect('editar_receta', pk=receta.pk)
 
     return render(request, 'recetas/crear_relacion_ingrediente.html', {'formset': formset, 'receta' : receta})

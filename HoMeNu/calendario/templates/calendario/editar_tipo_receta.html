@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+
+{% block title %}Editar Grupo de Recetas{% endblock %}
+
+{% block content %}
+<h1>Editar grupo de recetas</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {% include "core/components/botones__guardar_borrar.html" %}
+</form>
+
+<div class="d-grid">
+    <a href="{% url 'lista_tipos_receta' %}" class="btn btn-secondary">Ver lista</a>
+</div>
+{% endblock %}

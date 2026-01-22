@@ -161,5 +161,8 @@ LOGIN_URL = 'login'
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = 'login'
 
+# Modelo de usuario personalizado
+AUTH_USER_MODEL = 'accounts.User'
+
 # Modo depuracion para que los correos que envía la parte admin aparezcan en consola
 EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
