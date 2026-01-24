@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>FullCalendar + Django</title>
+
+    <!-- FullCalendar CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js"></script>
+</head>
+<body>
+
+<h2>Calendario de prueba</h2>
+<div id="calendar"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let calendarEl = document.getElementById('calendar');
+
+        let calendar = new FullCalendar.Calendar(calendarEl, {
+            initialView: 'dayGridWeek',
+            locale: 'es',
+            firstDay: 1,            
+            eventTimeFormat: {
+                hour: '2-digit',
+                minute: '2-digit',
+                hour12: false
+            },
+            events: '/calendario/api/mockdata/',  // endpoint Django
+        });
+
+        calendar.render();
+    });
+</script>
+
+<h2>Calendario de prueba 2 - Semana sin días</h2>
+<div id="calendar2"></div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        let calendarE2 = document.getElementById('calendar2');
+
+        let calendar = new FullCalendar.Calendar(calendarE2, {
+            initialView: 'dayGridWeek',
+            locale: 'es',
+            firstDay: 1,
+
+            headerToolbar: false, // oculta navegación y título
+
+            dayHeaderFormat: { weekday: 'long' }, // SOLO lunes, martes...
+
+            allDaySlot: true,
+            slotMinTime: '00:00:00',
+            slotMaxTime: '00:00:00',
+
+            events: [
+                {
+                    title: 'Evento genérico',
+                    start: '2026-01-22'
+                }
+            ]
+        });
+
+        calendar.render();
+    });
+</script>
+
+
+
+
+</body>
+</html>
