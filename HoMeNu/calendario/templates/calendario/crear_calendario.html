@@ -1,0 +1,62 @@
+{% extends "core/base.html" %}
+
+{% block title %}Nuevo Calendario{% endblock %}
+
+{% block content %}
+<h1>Nuevo calendario</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+
+    <h3>Datos del calendario</h3>
+    {{ form.as_p }}
+
+<!-- TODO: Descomentar cuando esté listo el formsest para los menús
+    <h3>Menús</h3>
+    
+    <div id="formset-container" data-prefix="{{ formset.prefix }}">
+        {{ formset.management_form }}
+        {% for form in formset %}
+            <div class="card mb-3">
+                <div class="card-body">
+                    {{ form.as_p }}
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    <button type="button" id="add-form" class="d-flex w-100 btn btn-outline-primary btn-lg mb-3">
+        <i class="bi bi-plus-circle-fill"></i>
+        <span class="flex-grow-1">Agregar nuevo ingrediente</span>
+    </button>
+-->
+    <!-- d-flex w-100 btn btn-outline-danger btn-lg mb-3 -->
+<!--
+    <button type="button" id="remove-form" class="d-none">
+        <i class="bi bi-dash-circle-fill"></i>
+        <span class="flex-grow-1">Eliminar último ingrediente</span>
+    </button>
+-->
+
+{% include "core/components/botones__guardar_cancelar.html" %}
+</form>
+
+<div class="d-grid">
+    <a href="{% url 'lista_calendarios' %}" class="btn btn-secondary mb-3">Ver lista</a>
+</div>
+
+<!-- Formset vacio para añadir dinámicamente -->
+<!-- TODO: Refactorizar en un componente reutilizable (HTML + JS)
+<div id="empty-form" style="display:none;">
+    <div class="card mb-3">
+        <div class="card-body">
+            {{ formset.empty_form.as_p }}
+        </div>
+    </div>
+</div>
+
+{% load static %}
+<script src="{% static 'core/js/formset_helper.js' %}"></script>
+-->
+
+{% endblock %}

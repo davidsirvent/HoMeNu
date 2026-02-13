@@ -11,15 +11,25 @@
     <div class="offcanvas-body d-flex flex-column p-0">
 
         <!-- Contenido principal -->
-        <nav class="flex-grow-1 p-3">            
+        <nav class="flex-grow-1 p-3"> 
+
+            <div class="d-flex align-items-center w-100 btn btn-warning mt-4">
+                <a href="{% url 'menu_hoy' %}" class="flex-grow-1 text-decoration-none fw-bold text-uppercase small text-black">
+                    <span class="flex-grow-1 text-center">Menú del día</span>
+                </a>                
+            </div>
+
+            <hr class="mt-4 mb-4">            
+           
             <div class="d-flex align-items-center w-100 btn btn-primary mt-4">
                 <a href="{% url 'inicio_calendario' %}" class="flex-grow-1 text-decoration-none fw-bold text-uppercase small text-white">Calendario de Menús</a>
                 <a data-bs-toggle="collapse" href="#miListaCalendario"><i class="bi bi-caret-down-square-fill me-2 text-white"></i></a>
             </div>
 
             <ul class="list-group collapse mt-1" id="miListaCalendario">            
-                <a href="{% url 'lista_recetas' %}" class="list-group-item list-group-item-action">Calendario</a>
+                <a href="{% url 'lista_calendarios' %}" class="list-group-item list-group-item-action">Calendarios</a>
                 <a href="{% url 'lista_tipos_receta' %}" class="list-group-item list-group-item-action">Grupos de recetas</a>                
+                <a href="{% url 'lista_etiquetas_receta' %}" class="list-group-item list-group-item-action">Etiquetas de recetas</a>                
             </ul>
 
             

@@ -1,0 +1,24 @@
+{% extends "core/base.html" %}
+
+{% block title %}Incluir un menú{% endblock %}
+
+{% block content %}
+<h1>Incluir un menú</h1>
+<h3>Calendario: {{ calendario.nombre }}</h3>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+
+    {{ formset.management_form }}
+    {% for form in formset %}
+    <div class="card mb-3">
+        <div class="card-body">
+            {{ form.as_p }}
+        </div>
+    </div>
+    {% endfor %}
+
+    {% include "core/components/botones__guardar_cancelar.html" %}
+</form>
+
+{% endblock %}

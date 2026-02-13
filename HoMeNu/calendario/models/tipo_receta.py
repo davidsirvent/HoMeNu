@@ -10,7 +10,7 @@ class TipoReceta(models.Model):
     orden = models.IntegerField(default=0)
 
     class Meta:
-        ordering = ['nombre']
+        ordering = ['orden']
 
     def __str__(self):
         return f"{self.nombre} (Orden: {self.orden})"

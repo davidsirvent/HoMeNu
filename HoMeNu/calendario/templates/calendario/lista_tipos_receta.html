@@ -10,11 +10,24 @@
 
 {% include "core/components/filtro__list_group.html" %}
 
-<div class="list-group">
-    {% for tipo in tipos_receta %}
-    <a href="{% url 'editar_tipo_receta' tipo.pk %}" class="list-group-item list-group-item-action">{{ tipo.nombre }} (Orden: {{ tipo.orden }})</a>
+<div class="list-group lista-filtrada">
+    {% for tipo in tipos_receta %}    
+    <div class="d-flex mb-1 list-item-complejo" id="{{ tipo.pk }}">
+        <span class="list-group-item rounded bg-warning fw-bold text-white">{{ tipo.orden }}</span>
+        <a href="{% url 'editar_tipo_receta' tipo.pk %}" class="flex-grow-1 list-group-item list-group-item-action rounded mx-1">{{ tipo.nombre }}</a>        
+        <form method="post" action="{% url 'modificar_orden_tipo_receta' tipo.pk %}" class="d-flex">
+            {% csrf_token %}
+            <button type="submit" name="accion" value="up" class="btn btn-outline-primary me-1 order-up">
+                <i class="bi bi-caret-up-fill text-primary"></i>
+            </button>
+            <button type="submit" name="accion" value="down" class="btn btn-outline-danger order-down">
+                <i class="bi bi-caret-down-fill text-danger"></i>
+            </button>
+        </form>
+    </div>
     {% empty %}
     <a href="#" class="list-group-item list-group-item-action">No se han añadido grupos de recetas todavía</a>
     {% endfor %}
 </div>
+
 {% endblock %}

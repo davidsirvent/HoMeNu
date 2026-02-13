@@ -8,5 +8,10 @@ class TipoRecetaForm(BaseModelForm):
         fields = ['nombre', 'orden']
         widgets = {
             'nombre': forms.TextInput(attrs={'class': 'form-control'}),
-            'orden': forms.NumberInput(attrs={'min': '0', 'step': '1', 'class': 'form-control'})
+            'orden': forms.NumberInput(attrs={
+                'min': '0',
+                'step': '1',
+                'class': 'form-control-plaintext',
+                'readonly': 'readonly'
+            })
         }

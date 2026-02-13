@@ -1,5 +1,6 @@
 from django.contrib.auth.forms import UserCreationForm, AuthenticationForm
 from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 from django import forms
 
 
@@ -63,3 +64,33 @@ class CustomLoginForm(AuthenticationForm):
             'placeholder': ''
         })
     )
+
+
+class PerfilForm(forms.ModelForm):
+
+    User = get_user_model()
+
+    class Meta:
+        model = User
+        fields = ["first_name", "last_name", "email"]
+
+# TODO: Teminar form, view y template de perfil de usuario
+'''
+# VISTA
+from django.contrib.auth.decorators import login_required
+from django.shortcuts import render, redirect
+from accounts.forms import PerfilForm
+
+@login_required
+def editar_perfil(request):
+    if request.method == "POST":
+        form = PerfilForm(request.POST, instance=request.user)
+        if form.is_valid():
+            form.save()
+            return redirect("perfil")
+    else:
+        form = PerfilForm(instance=request.user)
+
+    return render(request, "editar_perfil.html", {"form": form})
+
+'''

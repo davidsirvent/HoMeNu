@@ -30,8 +30,21 @@
     {% endfor %}
     </div>
 
+    <div class="d-grid mb-3">
+        <a class="btn btn-light text-muted" data-bs-toggle="collapse" href="#infoAlergenos">
+          Información sobre alérgenos e intolerancias
+        </a>
+        <div class="collapse mt-2" id="infoAlergenos">
+          <div class="card card-body fst-italic border-0">
+            Las recetas son orientativas. Las personas con alergias o intolerancias deben comprobar siempre los ingredientes y adaptar la receta a sus necesidades.
+          </div>
+        </div>
+    </div>
+
     {% include "core/components/botones__guardar_borrar.html" %}
 </form>
+
+
 
 <div class="d-grid mb-3">
     <a href="{% url 'lista_recetas' %}" class="btn btn-secondary">Ver lista</a>

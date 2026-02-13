@@ -1,0 +1,26 @@
+<div class="mb-3">
+
+    <form method="post" action="#" class="d-flex w-20">
+    {% csrf_token %}
+
+        <button type="submit" name="accion" value="anterior" class="btn btn-info">
+            <i class="bi bi-caret-left-fill text-white"></i>
+        </button>
+
+        <div class="flex-grow-1 mx-1">
+            <input
+                type="date"
+                name="fecha"
+                class="btn btn-primary w-100 text-white text-center"
+                value="{{ fecha_solicitada|date:'Y-m-d' }}"
+                onchange="if (this.value) this.form.submit()"
+            >
+        </div>
+
+        <button type="submit" name="accion" value="siguiente" class="btn btn-info">
+            <i class="bi bi-caret-right-fill text-white"></i>
+        </button>
+
+    </form>
+
+</div>

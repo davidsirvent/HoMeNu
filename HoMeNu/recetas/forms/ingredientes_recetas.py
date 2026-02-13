@@ -9,7 +9,7 @@ class IngredientesRecetasForm(BaseModelForm):
     class Meta:
         model = IngredientesRecetas
         fields = ['ingrediente', 'cantidad', 'unidad_medida']
-        widgets = {            
+        widgets = {
             'ingrediente': forms.Select(attrs={'class': 'form-control'}),
             'cantidad': forms.NumberInput(attrs={'min': 0.1, 'class': 'form-control'}),
             'unidad_medida': forms.Select(attrs={'class': 'form-control'}),

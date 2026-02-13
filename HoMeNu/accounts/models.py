@@ -22,7 +22,7 @@ class User(AbstractUser):
     # Campos personalizados
     telefono = models.CharField(max_length=20, blank=True)
     fecha_nacimiento = models.DateField(null=True, blank=True)
-    
+
     # Métodos personalizados
     def nombre_completo(self):
         return f"{self.first_name} {self.last_name}"

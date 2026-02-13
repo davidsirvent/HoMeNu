@@ -10,7 +10,7 @@
 
 {% include "core/components/filtro__list_group.html" %}
 
-<div class="list-group">
+<div class="list-group lista-filtrada">
     {% for receta in recetas %}
     <a href="{% url 'editar_receta' receta.pk %}" class="list-group-item list-group-item-action">{{ receta.nombre }}</a>
     {% empty %}

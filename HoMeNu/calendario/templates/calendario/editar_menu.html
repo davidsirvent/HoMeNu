@@ -1,0 +1,18 @@
+{% extends "core/base.html" %}
+
+{% block title %}Editar Menú{% endblock %}
+
+{% block content %}
+<h1>Editar Menú</h1>
+
+<form method="post" class="mb-4">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    {% include "core/components/botones__guardar_borrar.html" %}
+</form>
+
+<div class="d-grid">
+    <a href="{% url 'menu_diario' fecha %}" class="btn btn-secondary">Volver al menú diario</a>
+</div>
+{% endblock %}
