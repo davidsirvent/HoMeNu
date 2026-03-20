@@ -4,7 +4,7 @@ from accounts.models import User
 
 class CalendariosUsuarios(models.Model):
     """
-    Modelo intermedio para la relación muchos a muchos entre Calendarios e Ingredientes
+    Modelo intermedio para la relación muchos a muchos entre Calendarios y Usuarios
     """
 
     usuario = models.ForeignKey(User, on_delete=models.CASCADE, related_name='calendarios')
@@ -18,32 +18,17 @@ class CalendariosUsuarios(models.Model):
     class Meta:
         unique_together = ('usuario', 'calendario')
 
-'''
     def __str__(self):
-        return f"{self.cantidad_formateada()} {self.unidad_medida.abreviatura} de {self.ingrediente.nombre} en {self.receta.nombre}"
+        return f"{self.calendario.nombre} asignado a {self.usuario.nombre} [Activo: {self.activo} / Propietario: {self.propietario}]"
 
-
-    def cantidad_formateada(self):
-        if self.cantidad.is_integer():
-            return int(self.cantidad)
-        return self.cantidad
-
-
-    def resumen(self):
-        return f"{self.cantidad_formateada()} {self.unidad_medida.abreviatura} de {self.ingrediente.nombre}"
-
+    def save(self, *args, **kwargs):
+        self.full_clean()
+        super().save(*args, **kwargs)
 
     def clean(self):
+        super().clean()
 
-        # No tocar relaciones si aún no están presentes
-        if not self.receta_id or not self.ingrediente_id:
-            return
-
-        if IngredientesRecetas.objects.filter(
-            receta_id=self.receta_id,
-            ingrediente_id=self.ingrediente_id
-        ).exclude(pk=self.pk).exists():
+        if not self.activo and self.por_defecto:
             raise ValidationError({
-                'ingrediente': 'Este ingrediente ya existe en la receta.'
+                'calendario': 'No se puede marcar como inactivo el calendario por defecto.'
             })
-'''
