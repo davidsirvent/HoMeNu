@@ -1,7 +1,10 @@
 asgiref==3.10.0
+bleach==6.3.0
 coverage==7.11.0
 Django==5.2.7
 django-browser-reload==1.21.0
+django-js-asset==3.1.2
+django-tinymce==5.0.0
 iniconfig==2.3.0
 Jinja2==3.1.6
 MarkupSafe==3.0.3
@@ -16,3 +19,4 @@ pytest-html==4.1.1
 pytest-metadata==3.1.1
 sqlparse==0.5.3
 typing_extensions==4.15.0
+webencodings==0.5.1

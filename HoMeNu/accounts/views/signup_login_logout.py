@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect
-from .forms import CustomUserCreationForm, CustomLoginForm
+from ..forms import CustomUserCreationForm, CustomLoginForm
 from django.contrib.auth import login as auth_login, logout as auth_logout
 
 
