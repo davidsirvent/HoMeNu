@@ -12,9 +12,17 @@
     <button class="w-100 btn btn-primary" type="submit">Entrar</button>
 </form>
 
-<div>
-    <a href="{% url 'password_reset' %}">¿Olvidaste tu contraseña?</a>
-</div>
+<p>
+    <div>
+        <a href="{% url 'password_reset' %}">¿Olvidaste tu contraseña?</a>
+    </div>
+</p>
+
+<p>
+    <div>
+        ¿No tienes cuenta? <a href="{% url 'signup' %}">Crea una</a>
+    </div>
+</p>
 
 {% endblock %}
 
